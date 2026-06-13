@@ -12,7 +12,7 @@ def blog_post(template: str = "", user_input: str = "推荐一本好书：月亮
 
     prompt = ChatPromptTemplate.from_messages([("system", template), ("human", "{text}")])
 
-    model = ChatOllama(model="deepseek-r1:1.5b")
+    model = ChatOllama(model="lfm2.5-thinking:1.2b")
 
     # 通过LCEL 创建一个Chain，得到一个输出
     chain = prompt | model | StrOutputParser()
@@ -20,5 +20,5 @@ def blog_post(template: str = "", user_input: str = "推荐一本好书：月亮
     return output
 
 if __name__ == "__main__":
-    post = blog_post(user_input="大家十分期待2026年世界杯的比赛！")
+    post = blog_post(user_input="大家十分期待东道主美国的世界杯比赛！")
     print(post)
